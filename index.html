@@ -190,6 +190,28 @@ button{cursor:pointer}
 .money-input::placeholder{color:#a0aabc}
 .form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+/* Kolom nomor Mutasi Saldo: ukuran tetap dan isi/header benar-benar sejajar tengah */
+#page-saldo .latest-ledger-table{table-layout:fixed !important}
+#page-saldo .latest-ledger-table th:first-child,
+#page-saldo .latest-ledger-table td:first-child{
+  width:64px !important;
+  min-width:64px !important;
+  max-width:64px !important;
+  padding:10px 4px !important;
+  text-align:center !important;
+  vertical-align:middle !important;
+  box-sizing:border-box !important;
+}
+#page-saldo .latest-ledger-table th:first-child{
+  text-align:center !important;
+  padding-left:0 !important;
+  padding-right:0 !important;
+}
+#page-saldo .latest-ledger-table td:first-child{
+  font-size:11px !important;
+  font-weight:800 !important;
+  font-variant-numeric:tabular-nums;
+}
 /* Mutasi saldo: garis tabel kembali lembut, kolom nomor dibuat ringkas */
 #page-saldo .table-wrap:has(#ledgerTable){border-color:var(--line) !important}
 #page-saldo #ledgerTable tr td{border-top:1px solid #edf0f5 !important}
@@ -1353,7 +1375,7 @@ body{
         <div class="page-title"><div><h1>Saldo & Rekening</h1><p>Pantau saldo seluruh rekening, aplikasi, dan uang tunai.</p></div><button class="btn btn-primary" id="openOpeningModalBtn" type="button" onclick="openOpeningModal()">＋ Input Saldo Awal</button></div>
         <div class="grid stats saldo-stats"><div class="stat kpi-card kpi-primary"><div class="label">Total Saldo Tersedia</div><div class="value balance-value-row"><span id="balanceTotalValue">Rp 0</span></div><small>Seluruh rekening dan kas</small></div><div class="stat kpi-card kpi-purple"><div class="label">Total Piutang</div><div class="value" id="balanceDebt">Rp 0</div><small>Hutang pelanggan</small></div><div class="stat kpi-card kpi-green"><div class="label">Jumlah Rekening</div><div class="value">7</div><small>Termasuk uang cash</small></div><div class="stat kpi-card kpi-orange"><div class="label">Mutasi Tercatat</div><div class="value" id="balanceMutations">0</div><small>Seluruh aktivitas saldo</small></div></div>
         <div class="panel"><h3>Daftar Saldo</h3><div class="grid account-grid" id="balanceAccounts"></div></div>
-        <div class="panel section-gap"><h3>Mutasi Saldo Terbaru</h3><div class="table-wrap"><table><thead><tr><th>No.</th><th>Tanggal</th><th>Rekening</th><th>Sumber</th><th>Nominal</th></tr></thead><tbody id="ledgerTable"></tbody></table></div></div>
+        <div class="panel section-gap"><h3>Mutasi Saldo Terbaru</h3><div class="table-wrap"><table class="latest-ledger-table"><colgroup><col style="width:64px"><col style="width:19%"><col style="width:13%"><col><col style="width:18%"></colgroup><thead><tr><th>No.</th><th>Tanggal</th><th>Rekening</th><th>Sumber</th><th>Nominal</th></tr></thead><tbody id="ledgerTable"></tbody></table></div></div>
         <div class="modal-backdrop" id="openingModal" role="dialog" aria-modal="true" aria-labelledby="openingModalTitle" onclick="if(event.target===this)closeOpeningModal()">
           <div class="modal-card">
             <div class="modal-head"><div><h2 id="openingModalTitle">Input Saldo Awal Pertama</h2><p>Masukkan saldo yang tersedia pada setiap rekening saat mulai menggunakan aplikasi.</p></div><button class="modal-close" type="button" aria-label="Tutup" onclick="closeOpeningModal()">×</button></div>
