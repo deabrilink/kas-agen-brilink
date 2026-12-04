@@ -1549,7 +1549,7 @@ function sessionSummary(date){
  const deposit=depositBalanceAt(key,true);
  const cashOpening=openingBalance-depositAtStart;
  const cashClosing=closingBalance-deposit;
- const excluded=['Transfer Masuk','Transfer Keluar','Titipan Masuk','Pengembalian Titipan'];
+ const excluded=['Titipan Masuk','Pengembalian Titipan'];
  const income=onDay.filter(x=>x.amount>0&&!excluded.includes(x.type)).reduce((sum,x)=>sum+x.amount,0);
  const expense=-onDay.filter(x=>x.amount<0&&!excluded.includes(x.type)).reduce((sum,x)=>sum+x.amount,0);
  // Rekonsiliasi: kas awal + pendapatan - pengeluaran - kas akhir.
