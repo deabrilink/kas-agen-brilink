@@ -1711,10 +1711,17 @@ document.getElementById('opsForm').addEventListener('submit',e=>{
  e.target.reset();setDefaults();refresh();showCenterAlert();
 });
 document.getElementById('transferForm').addEventListener('submit',e=>{
- e.preventDefault();const from=transferFrom.value,to=transferTo.value,amount=parseMoney(transferAmount.value),fee=parseMoney(transferFee.value);
- if(from===to){alert('Rekening asal dan tujuan harus berbeda.');return}
- if(balance(from)<amount+fee){alert('Saldo rekening asal tidak mencukupi.');return}
- const t={date:transferDate.value,from,to,amount,fee};transfers.push(t);addMove(from,-amount,'Pindah saldo ke '+to,'Transfer Keluar','',t.date);addMove(to,amount,'Pindah saldo dari '+from,'Transfer Masuk','',t.date);if(fee)addMove(from,-fee,'Biaya admin pindah saldo','Biaya Admin','',t.date);
+ e.preventDefault();
+ const from=transferFrom.value,to=transferTo.value,amount=parseMoney(transferAmount.value),fee=parseMoney(transferFee.value),date=transferDate.value,note=transferNote.value.trim();
+ if(!from||!to){alert('Pilih rekening asal dan tujuan.');return;}
+ if(from===to){alert('Rekening asal dan tujuan harus berbeda.');return;}
+ if(amount<=0){alert('Nominal transfer harus lebih dari Rp0.');return;}
+ if(fee<0){alert('Biaya admin tidak boleh bernilai negatif.');return;}
+ if(balance(from)<amount+fee){alert('Saldo rekening asal tidak mencukupi untuk nominal transfer dan biaya admin.');return;}
+ const t={date,from,to,amount,fee,note};transfers.push(t);
+ addMove(from,-amount,'Pindah saldo ke '+to,'Transfer Keluar',note,date);
+ addMove(to,amount,'Pindah saldo dari '+from,'Transfer Masuk',note,date);
+ if(fee)addMove(from,-fee,'Biaya admin pindah saldo','Biaya Admin',note,date);
  e.target.reset();setDefaults();refresh();showCenterAlert();
 });
 document.getElementById('feeForm').addEventListener('submit',e=>{
