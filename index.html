@@ -1258,7 +1258,7 @@ body{
               <div class="form-grid">
                 <div class="field"><label>Tanggal Transaksi</label><input type="datetime-local" id="trxDate" required></div>
                 <div class="field"><label>Saldo / Rekening</label><select id="trxAccount" class="account-options"></select></div>
-                <div class="field"><label>Jenis Layanan</label><select id="trxService" required><option value="">Pilih layanan</option><option>Setor Tunai</option><option>Tarik Tunai</option><option>PKH</option><option>BPNT</option><option>Transfer</option><option>Pembayaran</option><option>Pembelian</option><option>Lainnya</option></select></div>
+                <div class="field"><label>Jenis Layanan</label><select id="trxService" required><option value="">Pilih layanan</option><option>Setor Tunai</option><option>Tarik Tunai</option><option>Transfer</option><option>Pembayaran</option><option>Pembelian</option><option>Lainnya</option></select></div>
                 <div class="field"><label>Nominal Transaksi (Rp)</label><input type="text" inputmode="numeric" autocomplete="off" class="money-input" id="trxAmount" placeholder="Contoh: 500000" required></div>
                 <div class="field" id="bankFeeField"><label>Admin Bank (Rp)</label><input type="text" inputmode="numeric" autocomplete="off" class="money-input" id="trxBankFeeInput" value="0"></div>
                 <div class="field" id="agentFeeField"><label>Admin Agen (Rp)</label><input type="text" inputmode="numeric" autocomplete="off" class="money-input" id="trxAgentFeeInput" value="0"></div>
@@ -1268,7 +1268,7 @@ body{
               <div class="form-actions"><button type="reset" class="btn btn-light">Reset</button><button class="btn btn-primary">Simpan Transaksi</button></div>
             </form>
           </div>
-          <div class="panel"><h3>Riwayat Transaksi Agen</h3><div class="toolbar"><input id="trxFilter" placeholder="Cari layanan..." oninput="renderTables()"><select id="trxTypeFilter" onchange="renderTables()"><option value="">Semua layanan</option><option>Setor Tunai</option><option>Tarik Tunai</option><option>PKH</option><option>BPNT</option></select></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Layanan</th><th>Rekening</th><th>Nominal</th><th>Fee Agen</th></tr></thead><tbody id="trxTable"></tbody></table></div></div>
+          <div class="panel"><h3>Riwayat Transaksi Agen</h3><div class="toolbar"><input id="trxFilter" placeholder="Cari layanan..." oninput="renderTables()"><select id="trxTypeFilter" onchange="renderTables()"><option value="">Semua layanan</option><option>Setor Tunai</option><option>Tarik Tunai</option></select></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Layanan</th><th>Rekening</th><th>Nominal</th><th>Fee Agen</th></tr></thead><tbody id="trxTable"></tbody></table></div></div>
         </div>
       </section>
       <!-- SALDO -->
@@ -1688,7 +1688,7 @@ document.getElementById('transactionForm').addEventListener('submit',e=>{
    addMove(account,amount,'Dana Tarik Tunai dari rekening','Tarik Tunai',t.note,date);
    addMove('UANG CASH',-amount,'Uang cash dibayarkan untuk Tarik Tunai','Tarik Tunai',t.note,date);
  }else{
-   // PKH, BPNT, Transfer, Pembayaran, Pembelian, dan Lainnya belum diberi pola debit/kredit otomatis.
+   // Layanan lain dicatat sebagai aktivitas; aturan debit/kreditnya akan ditetapkan setelah alur kas harian utama stabil.
    addMove(account,0,'Transaksi Agen: '+service,'Catatan transaksi',t.note,date);
  }
  if(agentFee)addMove(account,agentFee,'Fee Agen transaksi','Pemasukan fee','',date);
