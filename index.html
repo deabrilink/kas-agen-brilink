@@ -190,11 +190,19 @@ button{cursor:pointer}
 .money-input::placeholder{color:#a0aabc}
 .form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
-/* Mutasi saldo: nomor urut dan garis tabel hitam pekat */
-#page-saldo #ledgerTable tr td{border-top:1px solid #000000 !important}
-#page-saldo #ledgerTable tr:first-child td{border-top:1px solid #000000 !important}
-#page-saldo .table-wrap:has(#ledgerTable){border-color:#000000 !important}
-#page-saldo #ledgerTable td:first-child{text-align:center;font-weight:800;color:#000000 !important}
+/* Mutasi saldo: garis tabel kembali lembut, kolom nomor dibuat ringkas */
+#page-saldo .table-wrap:has(#ledgerTable){border-color:var(--line) !important}
+#page-saldo #ledgerTable tr td{border-top:1px solid #edf0f5 !important}
+#page-saldo #ledgerTable th:first-child,
+#page-saldo #ledgerTable td:first-child{
+  width:52px !important;
+  min-width:52px !important;
+  max-width:52px !important;
+  padding-left:6px !important;
+  padding-right:6px !important;
+  text-align:center !important;
+}
+#page-saldo #ledgerTable td:first-child{font-weight:700;color:#34445b !important}
 table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}
 .fee-history-table{table-layout:auto}
 .fee-history-table th:first-child,.fee-history-table td:first-child{width:1%;white-space:nowrap;padding-right:18px}
