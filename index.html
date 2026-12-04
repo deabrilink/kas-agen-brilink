@@ -164,24 +164,7 @@ button{cursor:pointer}
 .modal-card #openingBalanceFields .field{padding:11px;border:1px solid #e7edf6;border-radius:12px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(241,246,253,.8))}
 .modal-card #openingBalanceFields .field input{background:rgba(255,255,255,.88)}
 @media(max-width:760px){.modal-backdrop{padding:10px}.modal-card{padding:16px;border-radius:16px;max-height:92vh}.saldo-stats .stat{min-height:82px;padding:11px}.saldo-stats .stat .value{font-size:17px}}
-/* Simulasi penutupan kas untuk hari berikutnya */
-.session-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.session-heading .btn{margin-top:2px}
-.simulation-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.simulation-date-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 12px;padding:10px 12px;border:1px solid #e5ecf6;border-radius:11px;background:#f8faff;font-size:11px}
-.simulation-inputs{margin-bottom:15px}
-.simulation-results{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.simulation-result{min-width:0;padding:13px;border-radius:12px;border:1px solid rgba(223,232,245,.95);background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(240,246,255,.82));display:flex;flex-direction:column;gap:6px}
-.simulation-result small{font-size:10px;color:#6d7e95;font-weight:700}
-.simulation-result b{font-size:17px;color:#19375f;overflow-wrap:anywhere}
-.simulation-result span{font-size:9px;color:#8391a5;line-height:1.4}
-.simulation-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px;font-size:11px}
-.simulation-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.simulation-save-status{font-size:10px;color:#16804a;font-weight:750}
-.simulation-save-status:empty{display:none}
-.simulation-error{margin:0 0 12px;background:#fff4f4;border-color:#f4d5d5;color:#ad3434}
-@media(max-width:1000px){.simulation-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.session-heading .btn{width:100%;justify-content:center}.simulation-results{grid-template-columns:1fr 1fr}.simulation-result{padding:11px}.simulation-result b{font-size:15px}}
+.session-heading{display:flex;align-items:flex-start;justify-content:flex-start;gap:14px;flex-wrap:wrap}
 .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .quick{border:1px solid var(--line);border-radius:12px;padding:12px 5px;text-align:center;background:#fbfcff;color:#29415f;font-size:10px;font-weight:700}
 .quick b{display:block;font-size:22px;margin-bottom:6px;color:#2360b4}
@@ -1234,29 +1217,7 @@ body{
           <div class="stat"><div class="label">Total Pengeluaran Hari Ini</div><div class="value" id="dashExpense">Rp 0</div><small>Mutasi keluar hari ini</small></div>
           <div class="stat"><div class="label">Jumlah Transaksi Hari Ini</div><div class="value" id="dashCount">0</div><small>Transaksi tercatat</small></div>
         </div>
-        <div class="section-gap session-heading"><div><h3 style="margin:0 0 6px">Sesi Akhir · Tutup Kas Harian</h3><p class="muted" style="margin:0 0 16px">Saldo rekening, dana titipan, kas milik agen, dan selisih rekonsiliasi dihitung otomatis setiap hari.</p></div><button class="btn btn-primary session-yellow-text" type="button" onclick="toggleNextDaySimulation()">◷ Simulasikan Hari Berikutnya</button></div>
-        <div class="panel" id="nextDaySimulation" style="display:none">
-          <div class="simulation-head"><div><h3 style="margin:0 0 4px">Simulasi Hari Berikutnya</h3><p class="muted" style="margin:0;font-size:11px">Saldo awal dan kas awal mengikuti sesi terakhir. Isi perkiraan pendapatan, pengeluaran, serta perubahan titipan. Saat disimpan, seluruh penyesuaian akan diterapkan ke rekening yang dipilih dan memperbarui saldo aktual.</p></div><span class="pill warn">SIMULASI</span></div>
-          <div class="simulation-date-row"><span class="muted">Tanggal simulasi</span><b id="simulationDate">-</b></div>
-          <div class="form-grid simulation-inputs">
-            <div class="field full"><label for="simAccount">Rekening untuk menerapkan hasil simulasi</label><select id="simAccount" class="account-options"></select></div>
-            <div class="field"><label for="simIncome">Perkiraan Pendapatan</label><input id="simIncome" class="money-input" type="text" inputmode="numeric" placeholder="Contoh: 500.000"></div>
-            <div class="field"><label for="simExpense">Perkiraan Pengeluaran</label><input id="simExpense" class="money-input" type="text" inputmode="numeric" placeholder="Contoh: 150.000"></div>
-            <div class="field"><label for="simDepositIn">Perkiraan Titipan Masuk</label><input id="simDepositIn" class="money-input" type="text" inputmode="numeric" placeholder="Contoh: 100.000"></div>
-            <div class="field"><label for="simDepositOut">Perkiraan Pengembalian Titipan</label><input id="simDepositOut" class="money-input" type="text" inputmode="numeric" placeholder="Contoh: 50.000"></div>
-          </div>
-          <div id="simulationError" class="notice simulation-error" style="display:none"></div>
-          <div class="grid simulation-results">
-            <div class="simulation-result"><small>Saldo Awal Besok</small><b id="simOpeningValue">Rp 0</b><span>Total saldo akhir sesi terakhir</span></div>
-            <div class="simulation-result"><small>Saldo Titipan Besok</small><b id="simDepositValue">Rp 0</b><span>Total titipan setelah perubahan</span></div>
-            <div class="simulation-result"><small>Saldo Kas Awal Besok</small><b id="simCashOpeningValue">Rp 0</b><span>Kas akhir sesi sebelumnya</span></div>
-            <div class="simulation-result"><small>Saldo Akhir Besok</small><b id="simClosingValue">Rp 0</b><span>Total saldo tersedia</span></div>
-            <div class="simulation-result"><small>Saldo Kas Akhir Besok</small><b id="simCashClosingValue">Rp 0</b><span>Saldo akhir dikurangi titipan</span></div>
-            <div class="simulation-result"><small>Selisih Kas Besok</small><b id="simDifferenceValue">Rp 0</b><span>Kas fisik aktual dibandingkan kas akhir sistem</span></div>
-          </div>
-          <div class="simulation-foot"><span id="simDifference" class="muted">Selisih kas: Rp 0</span><div class="simulation-actions"><span id="simSaveStatus" class="simulation-save-status" aria-live="polite"></span><button class="btn btn-light" id="resetSimulationBtn" type="button" onclick="resetNextDaySimulation()">Reset Simulasi</button><button class="btn btn-gold" id="saveSimulationBtn" type="button" onclick="saveNextDaySimulation()">✓ Simpan & Terapkan ke Saldo Aktual</button></div></div>
-          <div class="notice section-gap">Saat disimpan, pendapatan dan pengeluaran dicatat sebagai mutasi pada rekening pilihan. Perubahan titipan dicatat pada menu Saldo Titipan dan mutasi rekening yang sama. Total Saldo Tersedia, kartu rekening, serta tabel Sesi Akhir akan diperbarui. Periksa kembali angka simulasi sebelum menerapkannya.</div>
-        </div>
+        <div class="section-gap session-heading"><div><h3 style="margin:0 0 6px">Sesi Akhir · Tutup Kas Harian</h3><p class="muted" style="margin:0 0 16px">Saldo rekening, dana titipan, kas milik agen, dan selisih rekonsiliasi dihitung otomatis setiap hari.</p></div></div>
         <div class="panel section-gap">
           <div class="form-grid">
             <div class="field"><label for="physicalCashInput">Kas Fisik Akhir (input saat tutup kas)</label><input id="physicalCashInput" class="money-input" type="text" inputmode="numeric" placeholder="Masukkan hasil hitung uang fisik"><small class="muted">Isi berdasarkan uang nyata yang dihitung. Selisih akan dibandingkan dengan saldo kas akhir sistem.</small></div>
@@ -1459,13 +1420,9 @@ let openingDate=dateKeyLocal();
 let balanceAmountVisible=true;
 let latestAvailableBalance=0;
 let ledger=[],transactions=[],debts=[],payments=[],operations=[],transfers=[],fees=[],sales=[],deposits=[];
-// Simulasi yang disimpan menjadi baris sesi berikutnya (tetap lokal selama halaman terbuka).
-let savedSimulations=[];
 const physicalCashByDate = {};
 let minimumBalances=Object.fromEntries(ACCOUNTS.map(a=>[a,0]));
 let actualBalances={};
-let activeSimulationSaved=false;
-let activeSimulationSnapshot=null;
 let selectedCustomer='';
 
 function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('show')}
@@ -1606,155 +1563,16 @@ function renderSession(){
  }
  ledger.forEach(x=>{const day=dateKeyLocal(x.date);if(!openingConfigured||day>=openingDate)daySet.add(day)});
  deposits.forEach(x=>{const day=dateKeyLocal(x.date);if(!openingConfigured||day>=openingDate)daySet.add(day)});
- savedSimulations.forEach(x=>daySet.add(x.date));
- const days=[...daySet].filter(day=>!openingConfigured||day>=openingDate||savedSimulations.some(x=>x.date===day)).sort((a,b)=>b.localeCompare(a));
+ const days=[...daySet].filter(day=>!openingConfigured||day>=openingDate).sort((a,b)=>b.localeCompare(a));
  document.getElementById('sessionTable').innerHTML=days.map(day=>{
-   const saved=savedSimulations.find(x=>x.date===day);
-   const v=saved?.applied?sessionSummary(day):(saved||sessionSummary(day));
+   const v=sessionSummary(day);
    const dateLabel=new Date(day+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
    const diffClass=v.difference>0?'positive':v.difference<0?'negative':'muted';
    const diffSign=v.difference>0?'+':'';
-   const dayBadge=saved?.applied?' <span class="pill blue">Diterapkan</span>':saved?' <span class="pill warn">Simulasi tersimpan</span>':day===today?' <span class="pill blue">Hari ini</span>':'';
+   const dayBadge=day===today?' <span class="pill blue">Hari ini</span>':'';
    return `<tr><td>${dateLabel}${dayBadge}</td><td>${money(v.openingBalance)}</td><td>${money(v.depositAtStart??depositBalanceAtStart(day))}</td><td>${money(v.closingBalance)}</td><td>${money(v.deposit)}</td><td>${money(v.cashOpening)}</td><td>${money(v.cashClosing)}</td><td>${money(v.physicalCash??v.cashClosing)}</td><td class="positive">${money(v.income)}</td><td class="negative">${money(v.expense)}</td><td class="difference-cell ${diffClass}">${diffSign}${money(v.difference)}</td></tr>`;
  }).join('')||'<tr><td colspan="11" class="empty">Belum ada data sesi.</td></tr>';
 }
-function nextDateKey(dateKey){
- const d=new Date(dateKey+'T00:00:00');d.setDate(d.getDate()+1);return dateKeyLocal(d);
-}
-function getNextSimulationBase(){
- const latest=savedSimulations.slice().sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
- if(latest){
-   return {baseDate:latest.date,date:nextDateKey(latest.date),openingBalance:latest.closingBalance,cashOpening:latest.cashClosing,deposit:latest.deposit};
- }
- const today=dateKeyLocal(),current=sessionSummary(today);
- return {baseDate:today,date:nextDateKey(today),openingBalance:current.closingBalance,cashOpening:current.cashClosing,deposit:current.deposit};
-}
-function toggleNextDaySimulation(){
- const panel=document.getElementById('nextDaySimulation');
- const willOpen=panel.style.display==='none';
- panel.style.display=willOpen?'block':'none';
- if(willOpen){if(!activeSimulationSaved)renderNextDaySimulation();panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
-}
-function baseDepositOpeningForSimulation(){
- const base=getNextSimulationBase();
- return base.deposit;
-}
-function calculateNextDaySimulation(){
- const base=getNextSimulationBase();
- const income=parseMoney(document.getElementById('simIncome').value);
- const expense=parseMoney(document.getElementById('simExpense').value);
- const depositIn=parseMoney(document.getElementById('simDepositIn').value);
- const depositOut=parseMoney(document.getElementById('simDepositOut').value);
- const endingDeposit=base.deposit+depositIn-depositOut;
- // Titipan masuk/kembali memengaruhi total saldo tersedia dan saldo titipan,
- // tetapi tidak dihitung sebagai pendapatan/pengeluaran milik agen.
- const closingBalance=base.openingBalance+income-expense+depositIn-depositOut;
- const cashClosing=closingBalance-Math.max(0,endingDeposit);
- const difference=base.cashOpening+income-expense-cashClosing;
- return {
-   date:base.date,
-   openingBalance:base.openingBalance,
-   closingBalance,
-   deposit:Math.max(0,endingDeposit),
-   cashOpening:base.cashOpening,
-   cashClosing,
-   income,expense,difference,
-   available:closingBalance,
-   invalidDeposit:endingDeposit<0,
-   depositIn,depositOut
- };
-}
-function setSimulationSavedState(saved){
- activeSimulationSaved=saved;
- const inputs=['simAccount','simIncome','simExpense','simDepositIn','simDepositOut'];
- inputs.forEach(id=>document.getElementById(id).disabled=saved);
- const saveBtn=document.getElementById('saveSimulationBtn');
- saveBtn.disabled=saved;
- saveBtn.textContent=saved?'✓ Sudah Diterapkan':'✓ Simpan & Terapkan ke Saldo Aktual';
- saveBtn.style.opacity=saved?'.65':'1';
- document.getElementById('simSaveStatus').textContent=saved?'Hasil simulasi sudah diterapkan ke rekening dan saldo aktual. Klik Reset Simulasi untuk membuat simulasi hari berikutnya.':'';
-}
-function renderNextDaySimulation(){
- if(activeSimulationSaved&&activeSimulationSnapshot){
-   const snap=activeSimulationSnapshot;
-   document.getElementById('simulationDate').textContent=new Date(snap.date+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
-   document.getElementById('simOpeningValue').textContent=money(snap.openingBalance);
-   document.getElementById('simDepositValue').textContent=money(snap.deposit);
-   document.getElementById('simCashOpeningValue').textContent=money(snap.cashOpening);
-   document.getElementById('simClosingValue').textContent=money(snap.closingBalance);
-   document.getElementById('simCashClosingValue').textContent=money(snap.cashClosing);
-   document.getElementById('simDifferenceValue').textContent=money(snap.difference);
-   document.getElementById('simDifference').textContent='Selisih kas: '+(snap.difference>0?'+':'')+money(snap.difference);
-   return;
- }
- const result=calculateNextDaySimulation();
- const dateLabel=new Date(result.date+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
- document.getElementById('simulationDate').textContent=dateLabel;
- document.getElementById('simOpeningValue').textContent=money(result.openingBalance);
- document.getElementById('simDepositValue').textContent=money(result.deposit);
- document.getElementById('simCashOpeningValue').textContent=money(result.cashOpening);
- document.getElementById('simClosingValue').textContent=money(result.closingBalance);
- document.getElementById('simCashClosingValue').textContent=money(result.cashClosing);
- document.getElementById('simDifferenceValue').textContent=money(result.difference);
- document.getElementById('simDifference').textContent='Selisih kas: '+(result.difference>0?'+':'')+money(result.difference);
- const err=document.getElementById('simulationError');
- if(result.invalidDeposit){err.textContent='Pengembalian titipan melebihi saldo titipan yang tersedia pada simulasi. Kurangi nominal pengembalian.';err.style.display='block';document.getElementById('simDepositValue').textContent='Tidak valid';document.getElementById('simCashClosingValue').textContent='Tidak valid';document.getElementById('simClosingValue').textContent='Tidak valid';document.getElementById('saveSimulationBtn').disabled=true;}
- else{err.textContent='';err.style.display='none';document.getElementById('saveSimulationBtn').disabled=false;}
- document.getElementById('saveSimulationBtn').style.opacity=result.invalidDeposit?'.55':'1';
- document.getElementById('saveSimulationBtn').textContent='✓ Simpan & Terapkan ke Saldo Aktual';
- document.getElementById('simSaveStatus').textContent='';
-}
-function saveNextDaySimulation(){
- if(activeSimulationSaved)return;
- const result=calculateNextDaySimulation();
- if(result.invalidDeposit){
-   renderNextDaySimulation();
-   alert('Simulasi belum dapat diterapkan karena pengembalian titipan melebihi saldo titipan.');
-   return;
- }
- const account=document.getElementById('simAccount').value||'UANG CASH';
- if(!ACCOUNTS.includes(account)){
-   alert('Pilih rekening yang valid untuk menerapkan hasil simulasi.');
-   return;
- }
- const dateValue=result.date+'T12:00';
- const dateLabel=new Date(result.date+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
- const note='Penyesuaian hasil simulasi '+dateLabel;
-
- // Terapkan proyeksi pendapatan/pengeluaran sebagai mutasi riil pada rekening pilihan.
- if(result.income>0) addMove(account,result.income,'Pendapatan simulasi','Pendapatan Simulasi',note,dateValue);
- if(result.expense>0) addMove(account,-result.expense,'Pengeluaran simulasi','Pengeluaran Simulasi',note,dateValue);
-
- // Terapkan perubahan titipan pada buku saldo titipan DAN mutasi rekening.
- // Dengan demikian jumlah saldo tersedia dan saldo titipan tetap saling cocok.
- const depositName='Penyesuaian Simulasi';
- if(result.depositIn>0){
-   addMove(account,result.depositIn,'Saldo titipan masuk: '+depositName,'Titipan Masuk',note,dateValue);
-   deposits.push({date:dateValue,name:depositName,type:'in',account,amount:result.depositIn,note});
- }
- if(result.depositOut>0){
-   addMove(account,-result.depositOut,'Pengembalian saldo titipan: '+depositName,'Pengembalian Titipan',note,dateValue);
-   deposits.push({date:dateValue,name:depositName,type:'out',account,amount:result.depositOut,note});
- }
-
- const saved={date:result.date,openingBalance:result.openingBalance,depositAtStart:baseDepositOpeningForSimulation(),closingBalance:result.closingBalance,deposit:result.deposit,cashOpening:result.cashOpening,cashClosing:result.cashClosing,income:result.income,expense:result.expense,difference:result.difference,available:result.available,account,applied:true};
- const existingIndex=savedSimulations.findIndex(x=>x.date===result.date);
- if(existingIndex>=0)savedSimulations[existingIndex]=saved;else savedSimulations.push(saved);
- activeSimulationSnapshot=saved;
- setSimulationSavedState(true);
- refresh();
- showCenterAlert();
-}
-function resetNextDaySimulation(){
- ['simIncome','simExpense','simDepositIn','simDepositOut'].forEach(id=>document.getElementById(id).value='');
- activeSimulationSnapshot=null;
- setSimulationSavedState(false);
- renderNextDaySimulation();
-}
-['simIncome','simExpense','simDepositIn','simDepositOut'].forEach(id=>{
- document.getElementById(id).addEventListener('input',()=>{if(!activeSimulationSaved)renderNextDaySimulation();});
-});
-document.getElementById('simAccount').addEventListener('change',()=>{if(!activeSimulationSaved)renderNextDaySimulation();});
 function renderDeposits(){
  const total=deposits.reduce((sum,d)=>sum+depositMovementValue(d),0);
  const incoming=deposits.filter(d=>d.type==='opening'||d.type==='in').reduce((sum,d)=>sum+d.amount,0);
@@ -1791,15 +1609,15 @@ function renderAccountControls(){
 }
 function saveMinimumBalances(){ACCOUNTS.forEach(a=>minimumBalances[a]=parseMoney(document.getElementById('min-'+a).value));persistData();refresh();showCenterAlert();}
 function buildMinimumSettings(){document.getElementById('minimumBalanceSettings').innerHTML=ACCOUNTS.map(a=>`<div class="field"><label>${a}</label><input id="min-${a}" class="money-input" inputmode="numeric" value="${formatMoneyInput(minimumBalances[a]||0)}" placeholder="0 = nonaktif"></div>`).join('');}
-const DATA_KEYS=['opening','openingConfigured','openingDate','balanceAmountVisible','ledger','transactions','debts','payments','operations','transfers','fees','sales','deposits','savedSimulations','physicalCashByDate','minimumBalances','actualBalances'];
-function persistData(){try{const data={opening,openingConfigured,openingDate,balanceAmountVisible,ledger,transactions,debts,payments,operations,transfers,fees,sales,deposits,savedSimulations,physicalCashByDate,minimumBalances,actualBalances};localStorage.setItem('kasAgenBrilinkData_v121',JSON.stringify(data));}catch(e){console.warn('Penyimpanan lokal gagal',e)}}
-function restoreData(data){if(!data||typeof data!=='object')throw new Error('Format backup tidak valid.');DATA_KEYS.forEach(k=>{if(data[k]!==undefined){if(k==='opening')opening=data[k];else if(k==='openingConfigured')openingConfigured=data[k];else if(k==='openingDate')openingDate=data[k];else if(k==='balanceAmountVisible')balanceAmountVisible=data[k];else if(k==='ledger')ledger=data[k];else if(k==='transactions')transactions=data[k];else if(k==='debts')debts=data[k];else if(k==='payments')payments=data[k];else if(k==='operations')operations=data[k];else if(k==='transfers')transfers=data[k];else if(k==='fees')fees=data[k];else if(k==='sales')sales=data[k];else if(k==='deposits')deposits=data[k];else if(k==='savedSimulations')savedSimulations=data[k];else if(k==='physicalCashByDate')Object.assign(physicalCashByDate,data[k]);else if(k==='minimumBalances')minimumBalances=data[k];else if(k==='actualBalances')actualBalances=data[k];}});}
-function exportBackup(){const data={app:'Kas Agen BRILink',version:'1.21',exportedAt:new Date().toISOString(),opening,openingConfigured,openingDate,balanceAmountVisible,ledger,transactions,debts,payments,operations,transfers,fees,sales,deposits,savedSimulations,physicalCashByDate,minimumBalances,actualBalances};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='backup-kas-agen-brilink-'+dateKeyLocal()+'.json';a.click();URL.revokeObjectURL(url);document.getElementById('backupStatus').textContent='Backup berhasil dibuat. Simpan file JSON tersebut di tempat aman.';}
+const DATA_KEYS=['opening','openingConfigured','openingDate','balanceAmountVisible','ledger','transactions','debts','payments','operations','transfers','fees','sales','deposits','physicalCashByDate','minimumBalances','actualBalances'];
+function persistData(){try{const data={opening,openingConfigured,openingDate,balanceAmountVisible,ledger,transactions,debts,payments,operations,transfers,fees,sales,deposits,physicalCashByDate,minimumBalances,actualBalances};localStorage.setItem('kasAgenBrilinkData_v121',JSON.stringify(data));}catch(e){console.warn('Penyimpanan lokal gagal',e)}}
+function restoreData(data){if(!data||typeof data!=='object')throw new Error('Format backup tidak valid.');DATA_KEYS.forEach(k=>{if(data[k]!==undefined){if(k==='opening')opening=data[k];else if(k==='openingConfigured')openingConfigured=data[k];else if(k==='openingDate')openingDate=data[k];else if(k==='balanceAmountVisible')balanceAmountVisible=data[k];else if(k==='ledger')ledger=data[k];else if(k==='transactions')transactions=data[k];else if(k==='debts')debts=data[k];else if(k==='payments')payments=data[k];else if(k==='operations')operations=data[k];else if(k==='transfers')transfers=data[k];else if(k==='fees')fees=data[k];else if(k==='sales')sales=data[k];else if(k==='deposits')deposits=data[k];else if(k==='physicalCashByDate')Object.assign(physicalCashByDate,data[k]);else if(k==='minimumBalances')minimumBalances=data[k];else if(k==='actualBalances')actualBalances=data[k];}});}
+function exportBackup(){const data={app:'Kas Agen BRILink',version:'1.21',exportedAt:new Date().toISOString(),opening,openingConfigured,openingDate,balanceAmountVisible,ledger,transactions,debts,payments,operations,transfers,fees,sales,deposits,physicalCashByDate,minimumBalances,actualBalances};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='backup-kas-agen-brilink-'+dateKeyLocal()+'.json';a.click();URL.revokeObjectURL(url);document.getElementById('backupStatus').textContent='Backup berhasil dibuat. Simpan file JSON tersebut di tempat aman.';}
 function importBackup(event){const file=event.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!confirm('Pulihkan data dari file ini? Data yang sedang terbuka akan diganti.'))return;restoreData(data);persistData();buildSettings();buildMinimumSettings();setDefaults();refresh();document.getElementById('backupStatus').textContent='Data berhasil dipulihkan dari '+file.name;showCenterAlert();}catch(err){alert('File backup tidak dapat dibaca: '+err.message)}event.target.value='';};reader.readAsText(file);}
 function loadLocalData(){try{const raw=localStorage.getItem('kasAgenBrilinkData_v121');if(raw)restoreData(JSON.parse(raw));}catch(e){console.warn('Data lokal tidak dapat dipulihkan',e)}}
 
 function refresh(){
- updateAllAccountOptionBalances();renderAccounts('balanceAccounts');renderTables();renderDebts();renderDeposits();renderSession();renderAccountControls();persistData();if(document.getElementById('nextDaySimulation').style.display!=='none')renderNextDaySimulation();
+ updateAllAccountOptionBalances();renderAccounts('balanceAccounts');renderTables();renderDebts();renderDeposits();renderSession();renderAccountControls();persistData();
  const total=ACCOUNTS.reduce((s,a)=>s+balance(a),0),today=new Date().toDateString();
  const todayLedger=ledger.filter(x=>new Date(x.date).toDateString()===today);
  document.getElementById('dashTotal').textContent=money(total);
