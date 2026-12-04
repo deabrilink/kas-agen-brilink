@@ -190,6 +190,11 @@ button{cursor:pointer}
 .money-input::placeholder{color:#a0aabc}
 .form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+/* Mutasi saldo: nomor urut dan garis tabel hitam pekat */
+#page-saldo #ledgerTable tr td{border-top:1px solid #000000 !important}
+#page-saldo #ledgerTable tr:first-child td{border-top:1px solid #000000 !important}
+#page-saldo .table-wrap:has(#ledgerTable){border-color:#000000 !important}
+#page-saldo #ledgerTable td:first-child{text-align:center;font-weight:800;color:#000000 !important}
 table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:11px}
 .fee-history-table{table-layout:auto}
 .fee-history-table th:first-child,.fee-history-table td:first-child{width:1%;white-space:nowrap;padding-right:18px}
@@ -1329,7 +1334,7 @@ body{
         <div class="page-title"><div><h1>Saldo & Rekening</h1><p>Pantau saldo seluruh rekening, aplikasi, dan uang tunai.</p></div><button class="btn btn-primary" id="openOpeningModalBtn" type="button" onclick="openOpeningModal()">＋ Input Saldo Awal</button></div>
         <div class="grid stats saldo-stats"><div class="stat kpi-card kpi-primary"><div class="label">Total Saldo Tersedia</div><div class="value balance-value-row"><span id="balanceTotalValue">Rp 0</span></div><small>Seluruh rekening dan kas</small></div><div class="stat kpi-card kpi-purple"><div class="label">Total Piutang</div><div class="value" id="balanceDebt">Rp 0</div><small>Hutang pelanggan</small></div><div class="stat kpi-card kpi-green"><div class="label">Jumlah Rekening</div><div class="value">7</div><small>Termasuk uang cash</small></div><div class="stat kpi-card kpi-orange"><div class="label">Mutasi Tercatat</div><div class="value" id="balanceMutations">0</div><small>Seluruh aktivitas saldo</small></div></div>
         <div class="panel"><h3>Daftar Saldo</h3><div class="grid account-grid" id="balanceAccounts"></div></div>
-        <div class="panel section-gap"><h3>Mutasi Saldo Terbaru</h3><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Rekening</th><th>Sumber</th><th>Nominal</th></tr></thead><tbody id="ledgerTable"></tbody></table></div></div>
+        <div class="panel section-gap"><h3>Mutasi Saldo Terbaru</h3><div class="table-wrap"><table><thead><tr><th>No.</th><th>Tanggal</th><th>Rekening</th><th>Sumber</th><th>Nominal</th></tr></thead><tbody id="ledgerTable"></tbody></table></div></div>
         <div class="modal-backdrop" id="openingModal" role="dialog" aria-modal="true" aria-labelledby="openingModalTitle" onclick="if(event.target===this)closeOpeningModal()">
           <div class="modal-card">
             <div class="modal-head"><div><h2 id="openingModalTitle">Input Saldo Awal Pertama</h2><p>Masukkan saldo yang tersedia pada setiap rekening saat mulai menggunakan aplikasi.</p></div><button class="modal-close" type="button" aria-label="Tutup" onclick="closeOpeningModal()">×</button></div>
@@ -1538,7 +1543,7 @@ function renderTables(){
  const q=(document.getElementById('trxFilter')?.value||'').toLowerCase(),type=document.getElementById('trxTypeFilter')?.value||'';
  const rows=transactions.filter(t=>t.service.toLowerCase().includes(q)&&(!type||t.service===type)).slice().reverse();
  document.getElementById('trxTable').innerHTML=rows.map(t=>{const outgoing=['Setor Tunai','Transfer','Pembayaran','Pembelian'].includes(t.service);return `<tr><td>${dateText(t.date)}</td><td>${t.service}</td><td>${t.account}</td><td class="${outgoing?'negative':'positive'}">${money(t.amount)}</td><td class="positive">${money(t.agentFee)}</td></tr>`}).join('')||'<tr><td colspan="5" class="empty">Belum ada transaksi.</td></tr>';
- document.getElementById('ledgerTable').innerHTML=ledger.slice().reverse().slice(0,30).map(x=>`<tr><td>${dateText(x.date)}</td><td>${x.account}</td><td>${x.source}</td><td class="${x.amount>0?'positive':x.amount<0?'negative':'neutral'}">${money(Math.abs(x.amount))}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada mutasi.</td></tr>';
+ document.getElementById('ledgerTable').innerHTML=ledger.slice().reverse().slice(0,30).map((x,i)=>`<tr><td>${i+1}</td><td>${dateText(x.date)}</td><td>${x.account}</td><td>${x.source}</td><td class="${x.amount>0?'positive':x.amount<0?'negative':'neutral'}">${money(Math.abs(x.amount))}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada mutasi.</td></tr>';
  document.getElementById('opsTable').innerHTML=operations.slice().reverse().map(o=>{const incoming=o.type==='in',semantic=incoming?'positive':'negative';return `<tr><td>${dateText(o.date)}</td><td><span class="flow-indicator ${incoming?'flow-in':'flow-out'} ${semantic}"><i class="${semantic}">${incoming?'↑':'↓'}</i>${incoming?'Uang Masuk':'Uang Keluar'}</span></td><td>${o.category}</td><td class="${semantic}">${money(o.amount)}</td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Belum ada catatan.</td></tr>';
  document.getElementById('transferTable').innerHTML=transfers.slice().reverse().map(t=>`<tr><td>${dateText(t.date)}</td><td>${t.from}</td><td>${t.to}</td><td class="negative">${money(t.amount)}</td><td class="${t.fee>0?'negative':'neutral'}">${money(t.fee)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada transfer.</td></tr>';
  document.getElementById('feeTable').innerHTML=fees.slice().reverse().map(f=>`<tr><td>${dateText(f.date)}</td><td>${f.type}</td><td>${f.account}</td><td class="positive">${money(f.amount)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada fee.</td></tr>';
