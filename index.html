@@ -53,6 +53,10 @@ button{cursor:pointer}
 .page-title h1{font-size:22px;margin:0 0 5px;letter-spacing:-.4px}.page-title p{margin:0;color:var(--muted);font-size:12px}
 .btn{border:0;border-radius:10px;padding:10px 15px;font-size:12px;font-weight:750;display:inline-flex;align-items:center;gap:7px}
 .btn-primary{background:linear-gradient(110deg,#173966,#24569a);color:white;box-shadow:0 5px 12px rgba(26,68,123,.16)}
+/* Tombol aksi di dalam halaman menggunakan teks kuning agar konsisten. */
+.content .btn-primary,.content .btn-light{color:#f5cf50}
+.content .btn-gold{color:#192b49}
+.content .btn-danger{color:#c93636}
 .btn-gold{background:linear-gradient(110deg,#ffe17a,#efbd39);color:#192b49}
 .btn-light{background:#eef3fa;color:#29415f;border:1px solid #e1e8f2}
 .btn-danger{background:#fff0f0;color:#c93636}
@@ -1347,7 +1351,7 @@ body{
           <div class="field full"><label>Nominal (Rp)</label><input type="text" inputmode="numeric" autocomplete="off" class="money-input" id="opsAmount" required></div>
           <div class="field full"><label>Keterangan</label><textarea id="opsNote" placeholder="Keterangan operasional"></textarea></div>
         </div><div class="form-actions"><button class="btn btn-primary">Simpan Operasional</button></div></form></div>
-        <div class="panel"><h3>Riwayat Operasional</h3><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kategori</th><th>Nominal</th></tr></thead><tbody id="opsTable"></tbody></table></div></div></div>
+        <div class="panel"><h3>Riwayat Operasional</h3><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Nominal</th></tr></thead><tbody id="opsTable"></tbody></table></div></div></div>
       </section>
       <!-- PINDAH SALDO -->
       <section class="page" id="page-pindah">
@@ -1486,7 +1490,7 @@ function renderTables(){
  const rows=transactions.filter(t=>t.service.toLowerCase().includes(q)&&(!type||t.service===type)).slice().reverse();
  document.getElementById('trxTable').innerHTML=rows.map(t=>{const outgoing=['Setor Tunai','Transfer','Pembayaran','Pembelian'].includes(t.service);return `<tr><td>${dateText(t.date)}</td><td>${t.service}</td><td>${t.account}</td><td class="${outgoing?'negative':'positive'}">${money(t.amount)}</td><td class="positive">${money(t.agentFee)}</td></tr>`}).join('')||'<tr><td colspan="5" class="empty">Belum ada transaksi.</td></tr>';
  document.getElementById('ledgerTable').innerHTML=ledger.slice().reverse().slice(0,30).map(x=>`<tr><td>${dateText(x.date)}</td><td>${x.account}</td><td>${x.source}</td><td class="${x.amount>0?'positive':x.amount<0?'negative':'neutral'}">${money(Math.abs(x.amount))}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada mutasi.</td></tr>';
- document.getElementById('opsTable').innerHTML=operations.slice().reverse().map(o=>`<tr><td>${dateText(o.date)}</td><td>${o.category}</td><td class="${o.type==='in'?'positive':'negative'}">${money(o.amount)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada catatan.</td></tr>';
+ document.getElementById('opsTable').innerHTML=operations.slice().reverse().map(o=>{const incoming=o.type==='in';return `<tr><td>${dateText(o.date)}</td><td><span class="flow-indicator ${incoming?'flow-in':'flow-out'}"><i>${incoming?'↑':'↓'}</i>${incoming?'Uang Masuk':'Uang Keluar'}</span></td><td>${o.category}</td><td class="${incoming?'positive':'negative'}">${money(o.amount)}</td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Belum ada catatan.</td></tr>';
  document.getElementById('transferTable').innerHTML=transfers.slice().reverse().map(t=>`<tr><td>${dateText(t.date)}</td><td>${t.from}</td><td>${t.to}</td><td class="negative">${money(t.amount)}</td><td class="${t.fee>0?'negative':'neutral'}">${money(t.fee)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada transfer.</td></tr>';
  document.getElementById('feeTable').innerHTML=fees.slice().reverse().map(f=>`<tr><td>${dateText(f.date)}</td><td>${f.type}</td><td>${f.account}</td><td class="positive">${money(f.amount)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada fee.</td></tr>';
  document.getElementById('salesTable').innerHTML=sales.slice().reverse().map(s=>`<tr><td>${dateText(s.date)}</td><td>${s.type}</td><td class="positive">${money(s.amount)}</td><td>${s.account}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada penjualan.</td></tr>';
