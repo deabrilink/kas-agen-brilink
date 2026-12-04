@@ -1671,12 +1671,28 @@ document.getElementById('trxService').addEventListener('change',e=>{
  else{bank.style.display='flex';agent.style.display='flex';document.getElementById('feeHint').textContent='Pilih jenis layanan untuk menampilkan kolom biaya yang sesuai.'}
 });
 document.getElementById('transactionForm').addEventListener('submit',e=>{
- e.preventDefault();const service=trxService.value,amount=parseMoney(trxAmount.value),account=trxAccount.value,bankFee=parseMoney(trxBankFeeInput.value),agentFee=parseMoney(trxAgentFeeInput.value);
- const t={date:trxDate.value,service,amount,account,bankFee,agentFee,note:trxNote.value};transactions.push(t);
- // Prototype: transaksi dicatat sebagai aktivitas; arah debit/kredit layanan harus dikonfirmasi sebelum produksi.
- addMove(account,0,'Transaksi Agen: '+service,'Catatan transaksi',t.note,t.date);
- if(agentFee)addMove(account,agentFee,'Fee Agen transaksi','Pemasukan fee','',t.date);
- if(bankFee)addMove(account,bankFee,'Fee Bank transaksi','Pemasukan fee','',t.date);
+ e.preventDefault();
+ const service=trxService.value,amount=parseMoney(trxAmount.value),account=trxAccount.value,bankFee=parseMoney(trxBankFeeInput.value),agentFee=parseMoney(trxAgentFeeInput.value),date=trxDate.value;
+ if(amount<=0){alert('Nominal transaksi harus lebih dari Rp0.');return;}
+ if(!service){alert('Pilih jenis layanan terlebih dahulu.');return;}
+ if(!account||account==='UANG CASH'){alert('Pilih rekening bank sebagai rekening transaksi. UANG CASH akan menjadi rekening lawan otomatis.');return;}
+ // Setor Tunai: uang cash bertambah dan saldo rekening bank berkurang.
+ if(service==='Setor Tunai'&&balance(account)<amount){alert('Saldo rekening bank tidak mencukupi untuk Setor Tunai.');return;}
+ // Tarik Tunai: saldo rekening bank bertambah dan uang cash berkurang.
+ if(service==='Tarik Tunai'&&balance('UANG CASH')<amount){alert('Saldo UANG CASH tidak mencukupi untuk Tarik Tunai.');return;}
+ const t={date,service,amount,account,bankFee,agentFee,note:trxNote.value};transactions.push(t);
+ if(service==='Setor Tunai'){
+   addMove(account,-amount,'Setor Tunai ke rekening','Setor Tunai',t.note,date);
+   addMove('UANG CASH',amount,'Uang diterima dari Setor Tunai','Setor Tunai',t.note,date);
+ }else if(service==='Tarik Tunai'){
+   addMove(account,amount,'Dana Tarik Tunai dari rekening','Tarik Tunai',t.note,date);
+   addMove('UANG CASH',-amount,'Uang cash dibayarkan untuk Tarik Tunai','Tarik Tunai',t.note,date);
+ }else{
+   // PKH, BPNT, Transfer, Pembayaran, Pembelian, dan Lainnya belum diberi pola debit/kredit otomatis.
+   addMove(account,0,'Transaksi Agen: '+service,'Catatan transaksi',t.note,date);
+ }
+ if(agentFee)addMove(account,agentFee,'Fee Agen transaksi','Pemasukan fee','',date);
+ if(bankFee)addMove(account,bankFee,'Fee Bank transaksi','Pemasukan fee','',date);
  e.target.reset();setDefaults();refresh();showCenterAlert();
 });
 document.getElementById('debtForm').addEventListener('submit',e=>{
