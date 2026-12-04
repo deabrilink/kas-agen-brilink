@@ -1115,6 +1115,22 @@ body{
   color:#000000 !important;
 }
 /* Semantic amount colors must remain visible in every history table */
+/* Strong overrides after the global black-text rule */
+.main .content button.btn-primary:not(.positive):not(.negative):not(.neutral),
+.main .content button.btn-light:not(.positive):not(.negative):not(.neutral),
+.main .content label.btn-light:not(.positive):not(.negative):not(.neutral){
+  color:#f5cf50 !important;
+}
+.main .content span.flow-indicator.flow-in,
+.main .content span.flow-indicator.flow-in i{
+  color:#159957 !important;
+  font-weight:800 !important;
+}
+.main .content span.flow-indicator.flow-out,
+.main .content span.flow-indicator.flow-out i{
+  color:#dc4545 !important;
+  font-weight:800 !important;
+}
 .main .content table td.positive{color:#159957!important;font-weight:800!important}
 .main .content table td.negative{color:#dc4545!important;font-weight:800!important}
 .main .content table td.neutral{color:#718096!important;font-weight:700!important}
