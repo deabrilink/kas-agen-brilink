@@ -1405,7 +1405,7 @@ body{
         <div class="page-title"><div><h1>Pengaturan</h1><p>Informasi dan preferensi prototype aplikasi.</p></div></div>
         <div class="panel"><h3>Informasi Aplikasi</h3><div class="notice">Prototype HTML Kas Agen BRILink.<br>Versi rancangan antarmuka 1.19.<br><br>Saldo awal rekening diinput melalui tombol <b>Input Saldo Awal</b> pada halaman Saldo & Rekening. Data tersimpan otomatis di penyimpanan lokal browser dan dapat dicadangkan melalui file JSON. Data belum tersinkron antarperangkat, belum terhubung ke Firebase, dan belum memiliki autentikasi admin sungguhan.</div><div class="panel section-gap"><h3>Backup dan Pemulihan Data</h3><p class="muted">Simpan salinan seluruh data pembukuan ke file JSON, lalu impor kembali file tersebut saat pindah perangkat atau memulihkan data.</p><div class="form-actions"><button class="btn btn-primary" type="button" onclick="exportBackup()">⬇ Backup Data</button><label class="btn btn-light" for="backupFile">⬆ Pulihkan dari File</label><input id="backupFile" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(event)"></div><small class="muted" id="backupStatus">Backup disimpan sebagai file di perangkat Anda. Simpan juga salinannya di tempat aman.</small></div>
         <div class="panel section-gap"><h3>Pengaturan Saldo Minimum</h3><p class="muted">Tentukan batas minimum untuk masing-masing rekening.</p><div class="form-grid" id="minimumBalanceSettings"></div><div class="form-actions"><button class="btn btn-primary" type="button" onclick="saveMinimumBalances()">Simpan Batas Minimum</button></div></div>
-        <div class="section-gap"><button class="btn btn-danger" onclick="if(confirm('Hapus seluruh data sementara pada prototype?')) location.reload()">Reset Data Prototype</button></div></div>
+        <div class="section-gap"><button class="btn btn-danger" type="button" onclick="resetAllData()">Reset Seluruh Data</button><small class="muted" style="display:block;margin-top:8px">Menghapus saldo awal, seluruh transaksi, riwayat, titipan, hutang, fee, operasional, kas fisik, dan pengaturan lokal pada browser ini.</small></div></div>
       </section>
     </div>
   </main>
@@ -1621,6 +1621,16 @@ function restoreData(data){if(!data||typeof data!=='object')throw new Error('For
 function exportBackup(){const data={app:'Kas Agen BRILink',version:'1.21',exportedAt:new Date().toISOString(),opening,openingConfigured,openingDate,balanceAmountVisible,ledger,transactions,debts,payments,operations,transfers,fees,sales,deposits,physicalCashByDate,minimumBalances,actualBalances};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='backup-kas-agen-brilink-'+dateKeyLocal()+'.json';a.click();URL.revokeObjectURL(url);document.getElementById('backupStatus').textContent='Backup berhasil dibuat. Simpan file JSON tersebut di tempat aman.';}
 function importBackup(event){const file=event.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!confirm('Pulihkan data dari file ini? Data yang sedang terbuka akan diganti.'))return;restoreData(data);persistData();buildSettings();buildMinimumSettings();setDefaults();refresh();document.getElementById('backupStatus').textContent='Data berhasil dipulihkan dari '+file.name;showCenterAlert();}catch(err){alert('File backup tidak dapat dibaca: '+err.message)}event.target.value='';};reader.readAsText(file);}
 function loadLocalData(){try{const raw=localStorage.getItem('kasAgenBrilinkData_v121');if(raw)restoreData(JSON.parse(raw));}catch(e){console.warn('Data lokal tidak dapat dipulihkan',e)}}
+function resetAllData(){
+ if(!confirm('PERINGATAN: Seluruh data Kas Agen BRILink pada browser ini akan dihapus permanen, termasuk saldo awal, semua mutasi dan transaksi, titipan, hutang, fee, kas fisik, riwayat, serta pengaturan. Pastikan Anda tidak memerlukan data lama lagi. Lanjutkan reset?'))return;
+ try{
+  localStorage.removeItem('kasAgenBrilinkData_v121');
+  location.reload();
+ }catch(error){
+  console.error('Reset data gagal:',error);
+  alert('Data belum berhasil dihapus. Periksa izin penyimpanan browser lalu coba lagi.');
+ }
+}
 
 function refresh(){
  updateAllAccountOptionBalances();renderAccounts('balanceAccounts');renderTables();renderDebts();renderDeposits();renderSession();renderAccountControls();persistData();
