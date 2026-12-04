@@ -169,6 +169,12 @@ button{cursor:pointer}
 .quick{border:1px solid var(--line);border-radius:12px;padding:12px 5px;text-align:center;background:#fbfcff;color:#29415f;font-size:10px;font-weight:700}
 .quick b{display:block;font-size:22px;margin-bottom:6px;color:#2360b4}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+/* Tombol kas fisik dibuat ringkas dan rata kanan sejajar dengan tepi tabel */
+.physical-cash-actions{align-self:end;align-items:flex-end;justify-content:flex-end}
+.physical-cash-actions .btn{width:auto;min-width:220px;max-width:100%;justify-content:center}
+.physical-cash-actions small{width:100%;text-align:right;min-height:14px}
+@media(max-width:560px){.physical-cash-actions{align-items:stretch}.physical-cash-actions .btn{width:100%;min-width:0}.physical-cash-actions small{text-align:left}}
+
 .field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
 .field label{font-size:11px;font-weight:750;color:#43536a}
 .field input,.field select,.field textarea{width:100%;border:1px solid #dfe6f0;border-radius:10px;background:#fbfcff;padding:10px 11px;font-size:12px;color:#24364f;outline:none}
@@ -1221,7 +1227,7 @@ body{
         <div class="panel section-gap">
           <div class="form-grid">
             <div class="field"><label for="physicalCashInput">Kas Fisik Akhir (input saat tutup kas)</label><input id="physicalCashInput" class="money-input" type="text" inputmode="numeric" placeholder="Masukkan hasil hitung uang fisik"><small class="muted">Isi berdasarkan uang nyata yang dihitung. Selisih akan dibandingkan dengan saldo kas akhir sistem.</small></div>
-            <div class="field" style="align-self:end"><button class="btn btn-primary session-yellow-text" type="button" onclick="savePhysicalCash()">Simpan Kas Fisik Hari Ini</button><small id="physicalCashStatus" class="muted"></small></div>
+            <div class="field physical-cash-actions"><button class="btn btn-primary session-yellow-text" type="button" onclick="savePhysicalCash()">Simpan Kas Fisik Hari Ini</button><small id="physicalCashStatus" class="muted"></small></div>
           </div>
         </div>
         <div class="panel section-gap">
